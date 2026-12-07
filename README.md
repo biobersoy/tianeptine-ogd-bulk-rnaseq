@@ -26,9 +26,9 @@ Ersoy B, et al. The atypical antidepressant tianeptine confers neuroprotection a
 
 | Notebook | Content |
 |---|---|
-| [`01_QC_PCA.ipynb`](notebooks/01_QC_PCA.ipynb) | Isoform-to-gene aggregation, low-count filtering, CPM normalisation, sample correlation, hierarchical clustering, PCA |
+| [`01_QC_PCA.ipynb`](notebooks/01_QC_PCA.ipynb) | Isoform-to-gene aggregation, low-count filtering, CPM normalisation, sample correlation, hierarchical clustering, PCA (all samples and per comparison) |
 | [`02_DE_analysis.ipynb`](notebooks/02_DE_analysis.ipynb) | Differential expression with PyDESeq2 (`~group`), four pairwise contrasts and an OGD × tianeptine interaction contrast, volcano plots, Venn diagram, comparison with qPCR |
-| [`03_pathway_analysis.ipynb`](notebooks/03_pathway_analysis.ipynb) | Over-representation analysis (g:Profiler, mouse GO:BP and KEGG, custom background), gene set enrichment analysis (gseapy prerank, MSigDB mouse Hallmark), summary heatmap |
+| [`03_pathway_analysis.ipynb`](notebooks/03_pathway_analysis.ipynb) | Over-representation analysis (g:Profiler, mouse GO:BP and KEGG, custom background), gene set enrichment analysis (gseapy prerank, MSigDB mouse Hallmark), summary heatmap, enrichment map (NetworkX) |
 
 ## Main results
 
@@ -48,6 +48,9 @@ Ersoy B, et al. The atypical antidepressant tianeptine confers neuroprotection a
 - OGD increased the same inflammatory, p53/apoptotic, stress and proliferative programmes in vehicle- and tianeptine-treated cultures, showing that the smaller ORA results under tianeptine largely reflected lower statistical power.
 - Tianeptine changed only 2 of 50 gene sets in control cultures, but 32 gene sets in OGD-exposed cultures.
 - The interaction analysis identified 26 gene sets whose OGD induction was significantly weaker with tianeptine, most strongly **TNFα signalling via NF-κB, MYC targets, p53 pathway, G2M checkpoint, interferon γ response, IL6/JAK/STAT3 signalling and epithelial-mesenchymal transition**.
+- An enrichment map, which links gene sets that share genes, showed that these gene sets form two main clusters: an inflammatory/interferon cluster and a proliferation cluster. Tianeptine therefore attenuated two broad OGD-induced programmes rather than isolated pathways.
+
+![GSEA enrichment map](results/GSEA_enrichment_map.png)
 
 ## Limitations
 
@@ -69,7 +72,8 @@ Ersoy B, et al. The atypical antidepressant tianeptine confers neuroprotection a
 └── results/
     ├── gene_counts_filtered.csv
     ├── DE_*.csv              # differential expression tables for all contrasts
-    └── GSEA_hallmark_heatmap.png
+    ├── GSEA_hallmark_heatmap.png
+    └── GSEA_enrichment_map.png
 ```
 
 ## How to run
@@ -77,13 +81,13 @@ Ersoy B, et al. The atypical antidepressant tianeptine confers neuroprotection a
 1. Download the count matrix from [GSE234798](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234798) and save it as `data/isoforms.matrix.counts.csv`.
 2. Create a Python 3.12 environment and install the dependencies:
    ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn pydeseq2 matplotlib-venn gprofiler-official gseapy lxml jupyter
+   pip install pandas numpy matplotlib seaborn scikit-learn pydeseq2 matplotlib-venn gprofiler-official gseapy networkx lxml jupyter
    ```
 3. Run the notebooks in order (01 → 02 → 03). Notebook 03 requires an internet connection (g:Profiler and MSigDB).
 
 ## Tools
 
-Python 3.12 · pandas · NumPy · Matplotlib · seaborn · scikit-learn · PyDESeq2 · g:Profiler · gseapy · MSigDB
+Python 3.12 · pandas · NumPy · Matplotlib · seaborn · scikit-learn · PyDESeq2 · g:Profiler · gseapy · NetworkX · MSigDB
 
 ## Author
 
